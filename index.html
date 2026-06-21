@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ระบบสร้าง Prompt อัจฉริยะสำหรับสร้างภาพสไลด์และโครงสร้างคู่มือสอนงานในโรงงานเป็นอินโฟกราฟิก ประหยัด AI Limit และได้ผลลัพธ์สูงสุด">
+  <meta name="keywords" content="Prompt Generator, Factory Slides, AI Prompt, Infographic Generator, Midjourney Prompt, DALL-E Prompt, คู่มือโรงงาน">
+  <meta name="author" content="Factory Prompt Generator Team">
+  <title>Factory Slide Deck Prompt Generator | เครื่องมือสร้าง Prompt คู่มือโรงงาน</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo-section">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">
+          <h1>Factory Slide Prompt Generator</h1>
+          <p>เครื่องมือสร้าง Prompt คู่มือการสอนงานในโรงงานเป็นภาพ Infographic แบบมืออาชีพ</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <!-- Import Config hidden input -->
+        <input type="file" id="import-file" accept=".json" style="display: none;">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('import-file').click();" title="นำเข้าไฟล์ตั้งค่า (.json)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          นำเข้าโครงการ (Import)
+        </button>
+        <button type="button" id="btn-export" class="btn btn-secondary" title="ดาวน์โหลดโครงการ (.json)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          บันทึกโครงการ (Export)
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Grid Content -->
+    <main class="app-grid">
+      
+      <!-- Left Column: Settings and inputs -->
+      <section class="card inputs-card">
+        <div class="section-title">
+          <span class="number-badge">1</span>
+          <h2>การตั้งค่าโครงการสไลด์</h2>
+        </div>
+
+        <!-- 1. Title Input -->
+        <div class="form-group">
+          <label for="title">1. ชื่อเรื่องคู่มือที่ต้องการสร้าง (Title)</label>
+          <input type="text" id="title" placeholder="ตัวอย่าง: ขั้นตอนการขับรถโฟล์คลิฟท์อย่างปลอดภัย หรือ วิธีบำรุงรักษาหม้อต้มไอน้ำ..." required>
+        </div>
+
+        <!-- 2. Dropdown for Image type with Add Style btn -->
+        <div class="form-group">
+          <label for="image-type">2. ประเภทภาพประกอบหลัก (Image Style)</label>
+          <div class="dropdown-with-btn">
+            <select id="image-type">
+              <!-- Rendered dynamically by app.js -->
+            </select>
+            <button type="button" id="add-style-btn" class="btn btn-secondary" title="เพิ่มสไตล์ภาพแบบกำหนดเอง">+</button>
+          </div>
+        </div>
+
+        <!-- 3. Orientation Selection (Landscape / Portrait) -->
+        <div class="form-group">
+          <label>3. ทิศทาง / สัดส่วนของหน้าคู่มือ (Orientation)</label>
+          <div class="segmented-control">
+            <input type="radio" name="orientation" id="orientation-landscape" value="landscape" checked>
+            <label for="orientation-landscape">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              แนวนอน (Landscape / 16:9)
+            </label>
+            <input type="radio" name="orientation" id="orientation-portrait" value="portrait">
+            <label for="orientation-portrait">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              แนวตั้ง (Portrait / 9:16)
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. Color Tone Settings -->
+        <div class="form-group">
+          <label>4. โทนสีและสไตล์การควบคุมสี (Color Palette)</label>
+          <div class="color-picker-group">
+            <div>
+              <label for="bg-color" style="font-size: 12px; margin-bottom: 4px;">4.1 สีพื้นหลังสไลด์ (Background)</label>
+              <input type="text" id="bg-color" placeholder="เช่น White, #0a0f1d, Light Gray..." value="White">
+            </div>
+            <div>
+              <label for="content-colors" style="font-size: 12px; margin-bottom: 4px;">4.2 สีของเนื้อหาและไอคอน (คั่นด้วยจุลภาค ",")</label>
+              <input type="text" id="content-colors" placeholder="เช่น Blue, Yellow, White..." value="Yellow, Black, White">
+            </div>
+          </div>
+          <div style="margin-top: 10px;">
+            <label style="font-size: 11px; margin-bottom: 4px; color: var(--text-muted)">ชุดสีแนะนำสำหรับงานโรงงาน (Quick Themes):</label>
+            <div class="presets-container" id="theme-presets">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Number of pages dynamic input -->
+        <div class="slides-section-header">
+          <div class="section-title" style="margin-bottom: 0; border: none; padding: 0;">
+            <span class="number-badge">5</span>
+            <h2>รายละเอียดคู่มือรายหน้า</h2>
+          </div>
+          <div class="slides-counter">
+            <label for="slide-count" style="margin-bottom: 0;">จำนวนหน้า:</label>
+            <input type="number" id="slide-count" min="1" max="20" value="1">
+          </div>
+        </div>
+
+        <!-- Slides List Container (Dynamic Inputs) -->
+        <div class="slides-container" id="slides-container">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Action Button to Gen -->
+        <div style="margin-top: 32px;">
+          <button type="button" id="btn-gen" class="btn btn-primary btn-block" style="font-size: 16px; padding: 14px 20px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            สร้างชุด Prompt สมบูรณ์แบบ (Gen Prompt)
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Results & Prompts Output -->
+      <section class="card output-card" style="position: sticky; top: 24px;">
+        <div class="section-title">
+          <span class="number-badge" style="background: rgba(139, 92, 246, 0.15); color: var(--accent);">6</span>
+          <h2>ผลลัพธ์ Prompt ที่ได้</h2>
+        </div>
+
+        <!-- Empty Output State -->
+        <div class="empty-output-state" id="empty-output">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-terminal"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          <h3>ยังไม่มีการสร้าง Prompt</h3>
+          <p>กรอกข้อมูลรายละเอียดสไลด์คู่มือทางซ้ายให้ครบถ้วน แล้วกดปุ่ม "สร้างชุด Prompt สมบูรณ์แบบ (Gen Prompt)" เพื่อรับคำสั่งสำเร็จรูปสำหรับนำไปใช้กับ AI</p>
+        </div>
+
+        <!-- Generated Prompts Panel -->
+        <div id="output-results" style="display: none;">
+          <div class="output-tabs">
+            <button type="button" class="tab-btn active" data-target="tab-master">
+              📝 Master Prompt (เนื้อหาสไลด์)
+            </button>
+            <button type="button" class="tab-btn" data-target="tab-visuals">
+              🖼️ Visual Prompts (ภาพวาดประกอบ)
+            </button>
+          </div>
+
+          <!-- Tab 1: Master Prompt for Text AI (ChatGPT, Claude, Gemini) -->
+          <div class="tab-content active" id="tab-master">
+            <div style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.2); padding: 12px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 13px; color: var(--text-secondary);">
+              <strong>คำแนะนำการใช้งาน:</strong> คัดลอกข้อความด้านล่างนี้ไปสั่งงานใน AI คุยแชทตัวใดก็ได้ (เช่น Claude, Gemini, ChatGPT) เพื่อสั่งให้เขียนเนื้อหาบทพูดของผู้สอนและจัดโครงสร้างสไลด์หน้าคู่มือทั้งหมดให้อย่างสมบูรณ์แบบ
+            </div>
+            
+            <div class="prompt-box">
+              <div class="prompt-box-header">
+                <span class="prompt-box-title">Master Prompt สำหรับ AI Text Generator</span>
+                <button type="button" id="copy-master-btn" class="btn btn-primary btn-sm">คัดลอก Master Prompt</button>
+              </div>
+              <div class="prompt-box-body">
+                <pre class="prompt-text-instruction" id="master-prompt-text"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Visual Prompts for Image AI (Midjourney, DALL-E 3) -->
+          <div class="tab-content" id="tab-visuals">
+            <div style="background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.2); padding: 12px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 13px; color: var(--text-secondary);">
+              <strong>คำแนะนำการใช้งาน:</strong> คัดลอก Prompt รายหน้าไปใส่ใน AI วาดรูป (เช่น Midjourney หรือ DALL-E 3 ใน ChatGPT Plus / Bing Image Creator) เพื่อให้สร้างภาพประกอบสไลด์คู่มือแต่ละหน้าที่สวยงามตรงตามสไตล์ที่กำหนด
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
+              <button type="button" id="copy-visuals-btn" class="btn btn-secondary btn-sm">คัดลอก Prompt ภาพทุกหน้า</button>
+            </div>
+
+            <div id="visual-prompts-list">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add Custom Style Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">➕ เพิ่มประเภทหรือสไตล์ภาพแบบกำหนดเอง</div>
+      <div class="form-group">
+        <label for="custom-style-name">ชื่อประเภทภาพ</label>
+        <input type="text" id="custom-style-name" placeholder="เช่น เวกเตอร์การ์ตูนสีน้ำ, Sketch ลายเส้นชอล์ค..." required>
+      </div>
+      <div class="form-group">
+        <label for="custom-style-prompt">คำอธิบายสไตล์ (เป็นภาษาอังกฤษจะแปลและใช้ได้ผลดีที่สุด)</label>
+        <textarea id="custom-style-prompt" rows="3" placeholder="เช่น Vintage watercolor illustration, handdrawn vector assets, soft colors, engineering catalog style..." required></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-cancel" class="btn btn-secondary btn-sm">ยกเลิก</button>
+        <button type="button" id="modal-save" class="btn btn-primary btn-sm">บันทึกสไตล์</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
