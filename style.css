@@ -1,15 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 
 :root {
-  /* Color Palette - Premium Tech Dark Theme */
-  --bg-base: #0b0f19;
-  --bg-surface: #151d30;
-  --bg-surface-elevated: #1e2942;
-  --border-color: rgba(255, 255, 255, 0.08);
+  /* Color Palette - Light Theme (Default) */
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f1f5f9;
+  --border-color: rgba(0, 0, 0, 0.1);
   --border-focus: #3b82f6;
   
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
   --text-muted: #64748b;
   
   --primary: #3b82f6;
@@ -40,6 +40,40 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   --shadow-glow: 0 0 20px 0 rgba(59, 130, 246, 0.2);
+
+  /* Specific elements */
+  --logo-text-gradient-start: #0f172a;
+  --logo-text-gradient-end: #64748b;
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --bg-switch: rgba(0, 0, 0, 0.05);
+  --bg-input-focus: rgba(255, 255, 255, 0.9);
+  --bg-header-overlay: rgba(0, 0, 0, 0.03);
+  --slide-number-bg: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+  /* Color Palette - Premium Tech Dark Theme */
+  --bg-base: #0b0f19;
+  --bg-surface: #151d30;
+  --bg-surface-elevated: #1e2942;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-focus: #3b82f6;
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  
+  --logo-text-gradient-start: #fff;
+  --logo-text-gradient-end: #94a3b8;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --bg-switch: rgba(0, 0, 0, 0.15);
+  --bg-input-focus: rgba(30, 41, 66, 0.8);
+  --bg-header-overlay: rgba(0, 0, 0, 0.2);
+  --slide-number-bg: rgba(255, 255, 255, 0.1);
 }
 
 /* Light Theme Variables (Optional Toggle in future, but let's stick to a highly polished dark UI as it feels more premium for AI tools) */
@@ -104,7 +138,7 @@ header {
 .logo-text h1 {
   font-size: 22px;
   font-weight: 700;
-  background: linear-gradient(135deg, #fff, #94a3b8);
+  background: linear-gradient(135deg, var(--logo-text-gradient-start), var(--logo-text-gradient-end));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -168,7 +202,7 @@ header {
   align-items: center;
   gap: 10px;
   color: var(--text-primary);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 12px;
 }
 
@@ -241,7 +275,7 @@ select:focus,
 textarea:focus {
   border-color: var(--border-focus);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-  background-color: rgba(30, 41, 66, 0.8);
+  background-color: var(--bg-input-focus);
 }
 
 input::placeholder,
@@ -406,7 +440,7 @@ textarea::placeholder {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 8px;
 }
 
@@ -420,7 +454,7 @@ textarea::placeholder {
 }
 
 .slide-number {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--slide-number-bg);
   color: var(--text-primary);
   font-size: 11px;
   font-weight: 700;
@@ -473,7 +507,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--bg-switch);
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   margin-top: 10px;
@@ -661,7 +695,7 @@ input:checked + .slider:before {
 }
 
 .prompt-box-header {
-  background: rgba(0,0,0,0.2);
+  background: var(--bg-header-overlay);
   padding: 10px 16px;
   display: flex;
   justify-content: space-between;

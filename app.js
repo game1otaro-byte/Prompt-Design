@@ -86,12 +86,17 @@ let slidesData = [
 ];
 let customStyles = {};
 
+// Theme Management
+let currentTheme = localStorage.getItem("app-theme") || "light";
+document.documentElement.setAttribute('data-theme', currentTheme);
+
 // 5. Initialize Application
 document.addEventListener("DOMContentLoaded", () => {
   initStylesDropdown();
   initThemePresets();
   renderSlides();
   setupEventListeners();
+  updateThemeIcon();
 });
 
 // Render the select options for image styles
@@ -315,6 +320,17 @@ function attachSlideInputListeners() {
 
 // 6. Event Listeners Setup
 function setupEventListeners() {
+  // Theme Toggle
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      localStorage.setItem("app-theme", currentTheme);
+      updateThemeIcon();
+    });
+  }
+
   // Number of slides changes
   const slideCountInput = document.getElementById("slide-count");
   if (slideCountInput) {
@@ -440,6 +456,21 @@ function setupEventListeners() {
     copyVisualsBtn.addEventListener("click", () => {
       copyAllVisualPrompts();
     });
+  }
+}
+
+// Update Theme Icons based on state
+function updateThemeIcon() {
+  const sunIcon = document.getElementById("theme-icon-sun");
+  const moonIcon = document.getElementById("theme-icon-moon");
+  if (sunIcon && moonIcon) {
+    if (currentTheme === "dark") {
+      sunIcon.style.display = "inline-block";
+      moonIcon.style.display = "none";
+    } else {
+      sunIcon.style.display = "none";
+      moonIcon.style.display = "inline-block";
+    }
   }
 }
 
