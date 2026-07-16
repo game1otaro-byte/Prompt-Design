@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ระบบสร้าง Prompt อัจฉริยะสำหรับสร้างภาพสไลด์และโครงสร้างคู่มือสอนงานในโรงงานเป็นอินโฟกราฟิก ประหยัด AI Limit และได้ผลลัพธ์สูงสุด">
-  <meta name="keywords" content="Prompt Generator, Factory Slides, AI Prompt, Infographic Generator, Midjourney Prompt, DALL-E Prompt, คู่มือโรงงาน">
+  <meta name="description"
+    content="ระบบสร้าง Prompt อัจฉริยะสำหรับสร้างภาพสไลด์และโครงสร้างคู่มือสอนงานในโรงงานเป็นอินโฟกราฟิก ประหยัด AI Limit และได้ผลลัพธ์สูงสุด">
+  <meta name="keywords"
+    content="Prompt Generator, Factory Slides, AI Prompt, Infographic Generator, Midjourney Prompt, DALL-E Prompt, คู่มือโรงงาน">
   <meta name="author" content="Factory Prompt Generator Team">
   <title>Factory Slide Deck Prompt Generator | เครื่องมือสร้าง Prompt คู่มือโรงงาน</title>
-  
+
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <div class="container">
@@ -26,18 +30,43 @@
       <div class="header-actions">
         <!-- Theme Toggle -->
         <button type="button" id="theme-toggle" class="btn btn-secondary" title="สลับโหมดหน้าจอ (Toggle Theme)">
-          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none; margin-right: 4px;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none; margin-right: 4px;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
           โหมดสี (Theme)
         </button>
         <!-- Import Config hidden input -->
         <input type="file" id="import-file" accept=".json" style="display: none;">
-        <button type="button" class="btn btn-secondary" onclick="document.getElementById('import-file').click();" title="นำเข้าไฟล์ตั้งค่า (.json)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('import-file').click();"
+          title="นำเข้าไฟล์ตั้งค่า (.json)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
           นำเข้าโครงการ (Import)
         </button>
         <button type="button" id="btn-export" class="btn btn-secondary" title="ดาวน์โหลดโครงการ (.json)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
           บันทึกโครงการ (Export)
         </button>
       </div>
@@ -45,7 +74,7 @@
 
     <!-- Main Grid Content -->
     <main class="app-grid">
-      
+
       <!-- Left Column: Settings and inputs -->
       <section class="card inputs-card">
         <div class="section-title">
@@ -56,7 +85,8 @@
         <!-- 1. Title Input -->
         <div class="form-group">
           <label for="title">1. ชื่อเรื่องคู่มือที่ต้องการสร้าง (Title)</label>
-          <input type="text" id="title" placeholder="ตัวอย่าง: ขั้นตอนการขับรถโฟล์คลิฟท์อย่างปลอดภัย หรือ วิธีบำรุงรักษาหม้อต้มไอน้ำ..." required>
+          <input type="text" id="title"
+            placeholder="ตัวอย่าง: ขั้นตอนการขับรถโฟล์คลิฟท์อย่างปลอดภัย หรือ วิธีบำรุงรักษาหม้อต้มไอน้ำ..." required>
         </div>
 
         <!-- 2. Dropdown for Image type with Add Style btn -->
@@ -66,7 +96,8 @@
             <select id="image-type">
               <!-- Rendered dynamically by app.js -->
             </select>
-            <button type="button" id="add-style-btn" class="btn btn-secondary" title="เพิ่มสไตล์ภาพแบบกำหนดเอง">+</button>
+            <button type="button" id="add-style-btn" class="btn btn-secondary"
+              title="เพิ่มสไตล์ภาพแบบกำหนดเอง">+</button>
           </div>
         </div>
 
@@ -76,12 +107,21 @@
           <div class="segmented-control">
             <input type="radio" name="orientation" id="orientation-landscape" value="landscape" checked>
             <label for="orientation-landscape">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
               แนวนอน (Landscape / 16:9)
             </label>
             <input type="radio" name="orientation" id="orientation-portrait" value="portrait">
             <label for="orientation-portrait">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
               แนวตั้ง (Portrait / 9:16)
             </label>
           </div>
@@ -92,16 +132,20 @@
           <label>4. โทนสีและสไตล์การควบคุมสี (Color Palette)</label>
           <div class="color-picker-group">
             <div>
-              <label for="bg-color" style="font-size: 12px; margin-bottom: 4px;">4.1 สีพื้นหลังสไลด์ (Background)</label>
+              <label for="bg-color" style="font-size: 12px; margin-bottom: 4px;">4.1 สีพื้นหลังสไลด์
+                (Background)</label>
               <input type="text" id="bg-color" placeholder="เช่น White, #0a0f1d, Light Gray..." value="White">
             </div>
             <div>
-              <label for="content-colors" style="font-size: 12px; margin-bottom: 4px;">4.2 สีของเนื้อหาและไอคอน (คั่นด้วยจุลภาค ",")</label>
-              <input type="text" id="content-colors" placeholder="เช่น Blue, Yellow, White..." value="Yellow, Black, White">
+              <label for="content-colors" style="font-size: 12px; margin-bottom: 4px;">4.2 สีของเนื้อหาและไอคอน
+                (คั่นด้วยจุลภาค ",")</label>
+              <input type="text" id="content-colors" placeholder="เช่น Blue, Yellow, White..."
+                value="Yellow, Black, White">
             </div>
           </div>
           <div style="margin-top: 10px;">
-            <label style="font-size: 11px; margin-bottom: 4px; color: var(--text-muted)">ชุดสีแนะนำสำหรับงานโรงงาน (Quick Themes):</label>
+            <label style="font-size: 11px; margin-bottom: 4px; color: var(--text-muted)">ชุดสีแนะนำสำหรับงานโรงงาน
+              (Quick Themes):</label>
             <div class="presets-container" id="theme-presets">
               <!-- Rendered dynamically by app.js -->
             </div>
@@ -127,8 +171,12 @@
 
         <!-- Action Button to Gen -->
         <div style="margin-top: 32px;">
-          <button type="button" id="btn-gen" class="btn btn-primary btn-block" style="font-size: 16px; padding: 14px 20px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <button type="button" id="btn-gen" class="btn btn-primary btn-block"
+            style="font-size: 16px; padding: 14px 20px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
             สร้างชุด Prompt สมบูรณ์แบบ (Gen Prompt)
           </button>
         </div>
@@ -143,9 +191,14 @@
 
         <!-- Empty Output State -->
         <div class="empty-output-state" id="empty-output">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-terminal"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" class="feather feather-terminal">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
           <h3>ยังไม่มีการสร้าง Prompt</h3>
-          <p>กรอกข้อมูลรายละเอียดสไลด์คู่มือทางซ้ายให้ครบถ้วน แล้วกดปุ่ม "สร้างชุด Prompt สมบูรณ์แบบ (Gen Prompt)" เพื่อรับคำสั่งสำเร็จรูปสำหรับนำไปใช้กับ AI</p>
+          <p>กรอกข้อมูลรายละเอียดสไลด์คู่มือทางซ้ายให้ครบถ้วน แล้วกดปุ่ม "สร้างชุด Prompt สมบูรณ์แบบ (Gen Prompt)"
+            เพื่อรับคำสั่งสำเร็จรูปสำหรับนำไปใช้กับ AI</p>
         </div>
 
         <!-- Generated Prompts Panel -->
@@ -161,10 +214,13 @@
 
           <!-- Tab 1: Master Prompt for Text AI (ChatGPT, Claude, Gemini) -->
           <div class="tab-content active" id="tab-master">
-            <div style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.2); padding: 12px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 13px; color: var(--text-secondary);">
-              <strong>คำแนะนำการใช้งาน:</strong> คัดลอกข้อความด้านล่างนี้ไปสั่งงานใน AI คุยแชทตัวใดก็ได้ (เช่น Claude, Gemini, ChatGPT) เพื่อสั่งให้เขียนเนื้อหาบทพูดของผู้สอนและจัดโครงสร้างสไลด์หน้าคู่มือทั้งหมดให้อย่างสมบูรณ์แบบ
+            <div
+              style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.2); padding: 12px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 13px; color: var(--text-secondary);">
+              <strong>คำแนะนำการใช้งาน:</strong> คัดลอกข้อความด้านล่างนี้ไปสั่งงานใน AI คุยแชทตัวใดก็ได้ (เช่น Claude,
+              Gemini, ChatGPT)
+              เพื่อสั่งให้เขียนเนื้อหาบทพูดของผู้สอนและจัดโครงสร้างสไลด์หน้าคู่มือทั้งหมดให้อย่างสมบูรณ์แบบ
             </div>
-            
+
             <div class="prompt-box">
               <div class="prompt-box-header">
                 <span class="prompt-box-title">Master Prompt สำหรับ AI Text Generator</span>
@@ -178,12 +234,16 @@
 
           <!-- Tab 2: Visual Prompts for Image AI (Midjourney, DALL-E 3) -->
           <div class="tab-content" id="tab-visuals">
-            <div style="background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.2); padding: 12px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 13px; color: var(--text-secondary);">
-              <strong>คำแนะนำการใช้งาน:</strong> คัดลอก Prompt รายหน้าไปใส่ใน AI วาดรูป (เช่น Midjourney หรือ DALL-E 3 ใน ChatGPT Plus / Bing Image Creator) เพื่อให้สร้างภาพประกอบสไลด์คู่มือแต่ละหน้าที่สวยงามตรงตามสไตล์ที่กำหนด
+            <div
+              style="background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.2); padding: 12px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 13px; color: var(--text-secondary);">
+              <strong>คำแนะนำการใช้งาน:</strong> คัดลอก Prompt รายหน้าไปใส่ใน AI วาดรูป (เช่น Midjourney หรือ DALL-E 3
+              ใน ChatGPT Plus / Bing Image Creator)
+              เพื่อให้สร้างภาพประกอบสไลด์คู่มือแต่ละหน้าที่สวยงามตรงตามสไตล์ที่กำหนด
             </div>
-            
+
             <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
-              <button type="button" id="copy-visuals-btn" class="btn btn-secondary btn-sm">คัดลอก Prompt ภาพทุกหน้า</button>
+              <button type="button" id="copy-visuals-btn" class="btn btn-secondary btn-sm">คัดลอก Prompt
+                ภาพทุกหน้า</button>
             </div>
 
             <div id="visual-prompts-list">
@@ -202,11 +262,14 @@
       <div class="modal-header">➕ เพิ่มประเภทหรือสไตล์ภาพแบบกำหนดเอง</div>
       <div class="form-group">
         <label for="custom-style-name">ชื่อประเภทภาพ</label>
-        <input type="text" id="custom-style-name" placeholder="เช่น เวกเตอร์การ์ตูนสีน้ำ, Sketch ลายเส้นชอล์ค..." required>
+        <input type="text" id="custom-style-name" placeholder="เช่น เวกเตอร์การ์ตูนสีน้ำ, Sketch ลายเส้นชอล์ค..."
+          required>
       </div>
       <div class="form-group">
         <label for="custom-style-prompt">คำอธิบายสไตล์ (เป็นภาษาอังกฤษจะแปลและใช้ได้ผลดีที่สุด)</label>
-        <textarea id="custom-style-prompt" rows="3" placeholder="เช่น Vintage watercolor illustration, handdrawn vector assets, soft colors, engineering catalog style..." required></textarea>
+        <textarea id="custom-style-prompt" rows="3"
+          placeholder="เช่น Vintage watercolor illustration, handdrawn vector assets, soft colors, engineering catalog style..."
+          required></textarea>
       </div>
       <div class="modal-footer">
         <button type="button" id="modal-cancel" class="btn btn-secondary btn-sm">ยกเลิก</button>
@@ -221,4 +284,5 @@
   <!-- JavaScript File -->
   <script src="app.js"></script>
 </body>
+
 </html>
